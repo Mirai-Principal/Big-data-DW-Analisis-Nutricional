@@ -1,10 +1,10 @@
-# Proyecto Data Warehouse - Análisis Nutricional
+# 📊 Proyecto Data Warehouse - Análisis Nutricional
 
-## Descripción del Proyecto
+## 📝 Descripción del Proyecto
 
 Este proyecto implementa un **Data Warehouse (DWH)** completo para el análisis de datos nutricionales de familias, utilizando Pentaho Data Integration (PDI) como herramienta ETL principal. El sistema integra datos de múltiples fuentes sobre personas, familias, alimentos e ingesta, y los estructura en un modelo dimensional tipo estrella optimizado para análisis mediante Power BI.
 
-### Objetivo
+### 🎯 Objetivo
 
 Construir un sistema de Business Intelligence que permita analizar:
 
@@ -13,7 +13,7 @@ Construir un sistema de Business Intelligence que permita analizar:
 - Relación entre características demográficas (educación, actividad, edad) y hábitos alimenticios
 - Tendencias temporales de ingesta
 
-## Arquitectura del Sistema
+## 🏛️ Arquitectura del Sistema
 
 El proyecto sigue una arquitectura de 3 capas:
 
@@ -40,7 +40,7 @@ El proyecto sigue una arquitectura de 3 capas:
 └─────────────────────┘
 ```
 
-## Estructura del Proyecto
+## 📁 Estructura del Proyecto
 
 | Carpeta                      | Contenido                                 | Propósito                                                                               |
 | ---------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -54,9 +54,9 @@ El proyecto sigue una arquitectura de 3 capas:
 | **powerbi/**                 | Archivos Power BI (.pbix)                 | Dashboards y reportes de análisis de datos                                              |
 | **documentacion/**           | Documentos del proyecto                   | Análisis y documentación adicional del proyecto                                         |
 
-## Modelo de Datos
+## 🗂️ Modelo de Datos
 
-### Esquema DSA (Data Stage Area)
+### 🔄 Esquema DSA (Data Stage Area)
 
 Capa intermedia donde se limpian y estandarizan los datos:
 
@@ -72,11 +72,11 @@ Capa intermedia donde se limpian y estandarizan los datos:
 - Catálogos: `actividad`, `educacion`, `parentesco`, `sexo`, `sujeto_estudio`
 - Geografía: `ubigeo_peru`, `dpa_ecuador`, `divipola_colombia`, `iso_3166_paises`
 
-### Esquema EDW (Enterprise Data Warehouse)
+### 🏢 Esquema EDW (Enterprise Data Warehouse)
 
 Modelo dimensional tipo **estrella** con las siguientes tablas:
 
-#### Dimensiones (Slowly Changing Dimensions Tipo 2)
+#### 📏 Dimensiones (Slowly Changing Dimensions Tipo 2)
 
 **1. d_persona**
 Contiene información demográfica completa de las personas incluyendo datos de educación, sexo, parentesco, actividad laboral y sujeto de estudio. Implementa versionamiento SCD Tipo 2 para mantener historial de cambios.
@@ -90,7 +90,7 @@ Dimensión geográfica jerárquica con niveles: País → Provincia → Cantón 
 **4. d_tiempo**
 Dimensión de tiempo pregenerada con granularidad diaria, incluyendo información de año, mes (nombre y número) y día. Formato de clave: YYYYMMDD.
 
-#### Tabla de Hechos
+#### 📊 Tabla de Hechos
 
 **h_ingesta**
 Registra el consumo alimenticio (en gramos) por persona, ubicación geográfica y fecha de encuesta. Cada registro representa la cantidad consumida de un alimento específico por una persona en una fecha determinada.
@@ -98,16 +98,16 @@ Registra el consumo alimenticio (en gramos) por persona, ubicación geográfica 
 **Métricas:** consumo (gramos), cantidad_personas
 **Granularidad:** persona-alimento-ubicación-fecha
 
-## Requisitos del Sistema
+## ⚙️ Requisitos del Sistema
 
-### Software Necesario
+### 💻 Software Necesario
 
 1. **Pentaho Data Integration (PDI)**
 2. **Java Development Kit (JDK)**
 3. **PostgreSQL**
 4. **Power BI Desktop**
 
-### Configuración de Base de Datos
+### 🔧 Configuración de Base de Datos
 
 **Conexión PostgreSQL en Pentaho:**
 
@@ -118,9 +118,9 @@ Registra el consumo alimenticio (en gramos) por persona, ubicación geográfica 
 - **Usuario:** postgres
 - **Password:** [configurar según tu instalación]
 
-## Instalación y Configuración
+## 🚀 Instalación y Configuración
 
-### 1. Preparación del Entorno
+### 🛠️ 1. Preparación del Entorno
 
 **Windows:**
 
@@ -139,7 +139,7 @@ export PENTAHO_HOME=/opt/pentaho/data-integration
 export PATH=$JAVA_HOME/bin:$PENTAHO_HOME:$PATH
 ```
 
-### 2. Crear Base de Datos
+### 🗄️ 2. Crear Base de Datos
 
 1. Conectar a PostgreSQL como usuario postgres
 2. Crear base de datos: `practica_1` con encoding UTF8
@@ -147,7 +147,7 @@ export PATH=$JAVA_HOME/bin:$PENTAHO_HOME:$PATH
 4. Ejecutar el script: `sql/edw practica 1.sql`
 5. Ejecutar la función para generar dimensión tiempo: `edw.llenar_d_tiempo(2002, 2030)`
 
-### 3. Configurar Rutas en Pentaho
+### ⚙️ 3. Configurar Rutas en Pentaho
 
 Abrir cada archivo `.ktr` y `.kjb` y verificar/ajustar:
 
@@ -155,13 +155,13 @@ Abrir cada archivo `.ktr` y `.kjb` y verificar/ajustar:
 - Conexión a base de datos `practica_1`
 - Credenciales de PostgreSQL
 
-## Ejecución del Proyecto
+## ▶️ Ejecución del Proyecto
 
-### Secuencia de Ejecución
+### 📋 Secuencia de Ejecución
 
 El proceso ETL debe ejecutarse en el siguiente orden:
 
-#### **Paso 1: Carga de Fuentes Externas (Catálogos Geográficos)**
+#### 1️⃣ **Paso 1: Carga de Fuentes Externas (Catálogos Geográficos)**
 
 ```bash
 # Windows
@@ -178,7 +178,7 @@ $PENTAHO_HOME/kitchen.sh -file="/home/user/bigdata pj2/jobs/carga_dsa_fuentes_ex
 - `divipola_2012_colombia.ktr` - División política Colombia
 - `ISO_3166.ktr` - Catálogo de países
 
-#### **Paso 2: Carga de Fuentes Internas (Datos Operacionales)**
+#### 2️⃣ **Paso 2: Carga de Fuentes Internas (Datos Operacionales)**
 
 ```bash
 # Windows
@@ -196,7 +196,7 @@ $PENTAHO_HOME/kitchen.sh -file="/home/user/bigdata pj2/jobs/carga_dsa_fuentes_in
 - `dsa_alimentopreparado.ktr` - Carga alimentos (de alimentoPreparado.xlsx)
 - `dsa_actividad.ktr`, `dsa_educacion.ktr`, etc. - Catálogos
 
-#### **Paso 3: Carga de Dimensiones Dummy**
+#### 3️⃣ **Paso 3: Carga de Dimensiones Dummy**
 
 ```bash
 # Windows
@@ -208,11 +208,11 @@ $PENTAHO_HOME/kitchen.sh -file="/home/user/bigdata pj2/jobs/carga_edw_dumies.kjb
 
 **Propósito:** Insertar registros por defecto (ID = 0) para valores desconocidos o no aplicables.
 
-#### **Paso 4: Carga de Dimensiones EDW (SCD Tipo 2)**
+#### 4️⃣ **Paso 4: Carga de Dimensiones EDW (SCD Tipo 2)**
 
 Ejecutar manualmente cada job desde PDI o usar scripts de automatización
 
-## Validación de Datos
+## ✅ Validación de Datos
 
 Después de ejecutar el ETL, validar:
 
@@ -233,15 +233,15 @@ Después de ejecutar el ETL, validar:
    - Consumo por sexo, ubicación geográfica, rango de fechas
    - Verificar que los joins entre hechos y dimensiones funcionen correctamente
 
-## Conexión con Power BI
+## 🔗 Conexión con Power BI
 
-### Configuración de Fuente de Datos
+### ⚙️ Configuración de Fuente de Datos
 
 1. Abrir Power BI Desktop
 2. **Obtener datos** → **PostgreSQL**
 3. Configurar conexión
 
-### Medidas DAX Recomendadas
+### 📐 Medidas DAX Recomendadas
 
 ```dax
 // Consumo Total
@@ -267,41 +267,41 @@ Personas por Ubicacion =
     )
 ```
 
-## Casos de Uso y Análisis
+## 📈 Casos de Uso y Análisis
 
-### 1. Análisis Demográfico
+### 👥 1. Análisis Demográfico
 
 - Distribución de consumo por sexo, edad, nivel educativo
 - Patrones de consumo por actividad económica
 - Relación entre talla y consumo alimenticio
 
-### 2. Análisis Geográfico
+### 🌍 2. Análisis Geográfico
 
 - Consumo por país, provincia, cantón
 - Mapa de calor de consumo per cápita
 - Comparativa entre regiones
 
-### 3. Análisis Temporal
+### 📅 3. Análisis Temporal
 
 - Tendencias de consumo por año/mes
 - Estacionalidad en la ingesta de alimentos
 - Evolución histórica de hábitos alimenticios
 
-### 4. Análisis de Alimentos
+### 🍎 4. Análisis de Alimentos
 
 - Top alimentos más consumidos
 - Porcentajes de comestibilidad promedio
 - Diversidad alimenticia por región
 
-### 5. Análisis Familiar
+### 👨‍👩‍👧‍👦 5. Análisis Familiar
 
 - Consumo promedio por tamaño de familia
 - Patrones por tipo de parentesco
 - Núcleos familiares con mayor/menor consumo
 
-## Mantenimiento y Mejoras
+## 🔧 Mantenimiento y Mejoras
 
-### Actualización de Datos
+### 🔄 Actualización de Datos
 
 Para actualizar datos existentes:
 
@@ -309,22 +309,22 @@ Para actualizar datos existentes:
 2. Ejecutar jobs en el orden especificado
 3. Las SCD Tipo 2 mantendrán historial automáticamente
 
-### Limpieza de Datos Antiguos
+### 🧹 Limpieza de Datos Antiguos
 
 - Eliminar versiones antiguas de dimensiones SCD (mantener solo registros vigentes o del último año)
 - Ejecutar VACUUM FULL ANALYZE en tablas grandes para liberar espacio
 - Revisar periódicamente el tamaño de la tabla de hechos
 
-### Optimización de Rendimiento
+### ⚡ Optimización de Rendimiento
 
 - Crear índices en claves foráneas de la tabla de hechos
 - Crear índices en campos frecuentemente usados en filtros (país, fecha, etc.)
 - Ejecutar ANALYZE periódicamente para actualizar estadísticas de consultas
 - Considerar particionamiento de la tabla de hechos por fecha si crece mucho
 
-## Solución de Problemas
+## 🐛 Solución de Problemas
 
-### Error "OutOfMemoryError" en Pentaho
+### 💾 Error "OutOfMemoryError" en Pentaho
 
 ```
 Editar Spoon.bat o spoon.sh:
@@ -332,14 +332,14 @@ Aumentar memoria JVM:
 -Xms1024m -Xmx2048m
 ```
 
-### Error de caracteres especiales
+### 🔤 Error de caracteres especiales
 
 ```
 Verificar encoding de base de datos (debe ser UTF8)
 Si hay problemas, recrear base de datos con encoding UTF8 y collation es_ES.UTF-8
 ```
 
-### Transformaciones lentas
+### 🐌 Transformaciones lentas
 
 ```
 1. Verificar índices en tablas DSA y EDW
@@ -348,7 +348,7 @@ Si hay problemas, recrear base de datos con encoding UTF8 y collation es_ES.UTF-
 4. Usar "Use batch update" en Table Output
 ```
 
-## Glosario
+## 📖 Glosario
 
 - **DSA:** Data Stage Area - Área de preparación de datos
 - **EDW:** Enterprise Data Warehouse - Almacén de datos empresarial
@@ -363,14 +363,14 @@ Si hay problemas, recrear base de datos con encoding UTF8 y collation es_ES.UTF-
 - **Dimension Table:** Tabla de dimensión (atributos descriptivos)
 - **Star Schema:** Esquema estrella (modelo dimensional)
 
-## Recursos y Referencias
+## 📚 Recursos y Referencias
 
 - **Pentaho Documentation:** https://help.hitachivantara.com/
 - **PostgreSQL Manual:** https://www.postgresql.org/docs/
 - **Power BI Documentation:** https://docs.microsoft.com/power-bi/
 - **Kimball Methodology:** https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/
 
-## Autor
+## 👤 Autor
 
 Mirai
 
